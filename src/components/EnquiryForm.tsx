@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 const OFFICIAL_EMAIL = "commonground2026team@gmail.com";
 
@@ -13,6 +14,11 @@ const INTEREST_OPTIONS = [
   "Innovation ecosystem partnerships",
   "Industry engagement",
 ];
+
+export function ContactEnquiryForm() {
+  const interest = useSearchParams().get("interest") ?? undefined;
+  return <EnquiryForm key={interest} defaultInterest={interest} />;
+}
 
 export function EnquiryForm({ defaultInterest = "Corporate sponsorships" }: { defaultInterest?: string }) {
   const formRef = useRef<HTMLFormElement>(null);

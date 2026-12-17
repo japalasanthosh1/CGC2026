@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import { Suspense } from "react";
+import { ContactEnquiryForm, EnquiryForm } from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -7,12 +8,7 @@ export const metadata: Metadata = {
     "Contact Common Ground regarding partnerships, sponsorships, speakers, First Wave student collaborations, and conferences.",
 };
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ interest?: string }>;
-}) {
-  const params = await searchParams;
+export default function ContactPage() {
 
   return (
     <section style={{ padding: "clamp(6.75rem, 9vw, 8.25rem) 0 5rem" }}>
@@ -51,7 +47,9 @@ export default async function ContactPage({
         </div>
 
         <div style={{ maxWidth: "780px" }}>
-          <EnquiryForm defaultInterest={params.interest || "Corporate sponsorships"} />
+          <Suspense fallback={<EnquiryForm />}>
+            <ContactEnquiryForm />
+          </Suspense>
         </div>
       </div>
     </section>
